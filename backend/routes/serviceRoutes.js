@@ -1,0 +1,2 @@
+import {Router} from 'express';import * as c from '../controllers/serviceController.js';import {protect,allowRoles} from '../middleware/auth.js';
+const r=Router();r.get('/',c.listServices);r.post('/',protect,allowRoles('garage_manager','admin'),c.createService);r.patch('/:id',protect,allowRoles('garage_manager','admin'),c.updateService);r.delete('/:id',protect,allowRoles('admin'),c.deleteService);export default r;

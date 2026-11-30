@@ -1,0 +1,15 @@
+GARAGEGO PROJECT
+
+1) Install Node.js 18+ and MongoDB.
+2) Open terminal in GarageGo/backend:
+   Copy-Item .env.example .env
+   npm install
+   npm run seed
+   npm run dev
+3) Open another terminal in GarageGo/frontend:
+   npm install
+   npm run dev
+4) Import postman/GarageGo.postman_collection.json and the local environment.
+5) Demo logins are in README.md.
+
+Important: no source project can be genuinely deployed to public URLs without your hosting/database accounts. This package is ready for local setup and evaluation; see README deployment notes.

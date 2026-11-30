@@ -1,0 +1,2 @@
+import {Router} from 'express';import * as c from '../controllers/bookingController.js';import {protect,allowRoles} from '../middleware/auth.js';
+const r=Router();r.use(protect);r.get('/',c.listBookings);r.post('/',allowRoles('owner'),c.createBooking);r.get('/reports/revenue',allowRoles('garage_manager','admin'),c.revenueReport);r.get('/:id',c.getBooking);r.patch('/:id/status',allowRoles('garage_manager','admin'),c.updateStatus);export default r;

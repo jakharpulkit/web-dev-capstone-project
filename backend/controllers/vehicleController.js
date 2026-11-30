@@ -1,0 +1,6 @@
+import Vehicle from '../models/Vehicle.js';
+export async function listVehicles(req,res,next){ try { const q=req.user.role==='admin'?{}:{owner:req.user._id}; res.json(await Vehicle.find(q).populate('owner','name email').sort({createdAt:-1})); } catch(e){next(e);} }
+export async function createVehicle(req,res,next){ try { const v=await Vehicle.create({...req.body,owner:req.user._id}); res.status(201).json(v); } catch(e){next(e);} }
+export async function getVehicle(req,res,next){ try { const v=await Vehicle.findById(req.params.id); if(!v)return res.status(404).json({message:'Vehicle not found'}); if(req.user.role!=='admin'&&!v.owner.equals(req.user._id))return res.status(403).json({message:'Forbidden'}); res.json(v); } catch(e){next(e);} }
+export async function updateVehicle(req,res,next){ try { const v=await Vehicle.findOneAndUpdate({_id:req.params.id,...(req.user.role==='admin'?{}:{owner:req.user._id})},req.body,{new:true,runValidators:true}); if(!v)return res.status(404).json({message:'Vehicle not found'}); res.json(v); } catch(e){next(e);} }
+export async function deleteVehicle(req,res,next){ try { const v=await Vehicle.findOneAndDelete({_id:req.params.id,...(req.user.role==='admin'?{}:{owner:req.user._id})}); if(!v)return res.status(404).json({message:'Vehicle not found'}); res.json({message:'Vehicle deleted'}); } catch(e){next(e);} }
